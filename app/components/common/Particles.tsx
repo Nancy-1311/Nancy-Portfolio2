@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 interface Particle {
   id: number;
@@ -9,36 +9,73 @@ interface Particle {
   left: number;
   duration: number;
   delay: number;
+  opacity: number;
+  type: "dot" | "glow" | "star";
 }
 
 export default function Particles() {
   const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
-    const generatedParticles = Array.from({ length: 25 }).map((_, index) => ({
+    const types: ("dot" | "glow" | "star")[] = ["dot", "glow", "star"];
+    
+    const generatedParticles = Array.from({ length: 40 }).map((_, index) => ({
       id: index,
-      size: Math.random() * 4 + 2,
+      size: Math.random() * 3 + 1,
       left: Math.random() * 100,
-      duration: Math.random() * 10 + 10,
-      delay: Math.random() * 5,
+      duration: Math.random() * 15 + 12,
+      delay: Math.random() * 8,
+      opacity: Math.random() * 0.4 + 0.2,
+      type: types[Math.floor(Math.random() * types.length)],
     }));
 
     setParticles(generatedParticles);
   }, []);
 
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+  const getParticleStyle = useMemo(() => {
+    return (particle: Particle) => {
+      const baseStyle = {
+        width: `${particle.size}px`,
+        height: `${particle.size}px`,
+        left: `${particle.left}%`,
+      };
 
+      switch (particle.type) {
+        case "glow":
+          return {
+            ...baseStyle,
+            boxShadow: `0 0 ${particle.size * 3}px rgba(34, 211, 238, 0.6)`,
+            background: "rgba(34, 211, 238, 0.8)",
+          };
+        case "star":
+          return {
+            ...baseStyle,
+            boxShadow: `0 0 ${particle.size * 2}px rgba(168, 85, 247, 0.5)`,
+            background: "rgba(168, 85, 247, 0.7)",
+          };
+        default:
+          return {
+            ...baseStyle,
+            background: "rgba(255, 255, 255, 0.6)",
+          };
+      }
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-[1]">
       {particles.map((particle) => (
         <motion.div
           key={particle.id}
           initial={{
-            y: "100vh",
+            y: "110vh",
             opacity: 0,
+            scale: 0,
           }}
           animate={{
             y: "-10vh",
-            opacity: [0, 0.6, 0],
+            opacity: [0, particle.opacity, particle.opacity * 0.8, 0],
+            scale: [0.5, 1, 1.2, 0.8],
           }}
           transition={{
             duration: particle.duration,
@@ -46,11 +83,28 @@ export default function Particles() {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute rounded-full bg-white"
+          className="absolute rounded-full"
+          style={getParticleStyle(particle)}
+        />
+      ))}
+
+      {/* Static ambient particles */}
+      {Array.from({ length: 20 }).map((_, i) => (
+        <motion.div
+          key={`ambient-${i}`}
+          animate={{
+            opacity: [0.1, 0.3, 0.1],
+            scale: [1, 1.5, 1],
+          }}
+          transition={{
+            duration: Math.random() * 4 + 3,
+            repeat: Infinity,
+            delay: Math.random() * 2,
+          }}
+          className="absolute w-1 h-1 rounded-full bg-cyan-400/30"
           style={{
-            width: `${particle.size}px`,
-            height: `${particle.size}px`,
-            left: `${particle.left}%`,
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
           }}
         />
       ))}

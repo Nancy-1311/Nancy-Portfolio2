@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import {
   FaReact,
@@ -20,21 +20,22 @@ import {
 } from "react-icons/si";
 
 const skills = [
-  { icon: <FaReact />, name: "React", angle: 0, color: "text-cyan-400", glow: "rgba(34, 211, 238, 0.5)" },
-  { icon: <SiNextdotjs />, name: "Next.js", angle: 36, color: "text-zinc-200", glow: "rgba(255, 255, 255, 0.3)" },
-  { icon: <SiTypescript />, name: "TypeScript", angle: 72, color: "text-blue-400", glow: "rgba(59, 130, 246, 0.5)" },
-  { icon: <SiTailwindcss />, name: "Tailwind", angle: 108, color: "text-cyan-300", glow: "rgba(103, 232, 249, 0.5)" },
-  { icon: <SiFramer />, name: "Framer", angle: 144, color: "text-purple-400", glow: "rgba(192, 132, 252, 0.5)" },
-  { icon: <SiGreensock />, name: "GSAP", angle: 180, color: "text-green-400", glow: "rgba(74, 222, 128, 0.5)" },
-  { icon: <SiThreedotjs />, name: "Three.js", angle: 216, color: "text-zinc-300", glow: "rgba(212, 212, 216, 0.3)" },
-  { icon: <SiMongodb />, name: "MongoDB", angle: 252, color: "text-green-500", glow: "rgba(34, 197, 94, 0.5)" },
-  { icon: <SiExpress />, name: "Express", angle: 288, color: "text-zinc-400", glow: "rgba(161, 161, 170, 0.3)" },
-  { icon: <FaNodeJs />, name: "Node.js", angle: 324, color: "text-green-400", glow: "rgba(74, 222, 128, 0.5)" },
+  { icon: FaReact, name: "React", color: "text-cyan-400", bg: "bg-cyan-400/10", border: "border-cyan-400/30" },
+  { icon: SiNextdotjs, name: "Next.js", color: "text-white", bg: "bg-white/10", border: "border-white/30" },
+  { icon: SiTypescript, name: "TypeScript", color: "text-blue-400", bg: "bg-blue-400/10", border: "border-blue-400/30" },
+  { icon: SiTailwindcss, name: "Tailwind", color: "text-cyan-300", bg: "bg-cyan-300/10", border: "border-cyan-300/30" },
+  { icon: SiFramer, name: "Framer", color: "text-pink-400", bg: "bg-pink-400/10", border: "border-pink-400/30" },
+  { icon: SiGreensock, name: "GSAP", color: "text-green-400", bg: "bg-green-400/10", border: "border-green-400/30" },
+  { icon: SiThreedotjs, name: "Three.js", color: "text-zinc-300", bg: "bg-zinc-300/10", border: "border-zinc-300/30" },
+  { icon: SiMongodb, name: "MongoDB", color: "text-green-500", bg: "bg-green-500/10", border: "border-green-500/30" },
+  { icon: SiExpress, name: "Express", color: "text-zinc-400", bg: "bg-zinc-400/10", border: "border-zinc-400/30" },
+  { icon: FaNodeJs, name: "Node.js", color: "text-green-400", bg: "bg-green-400/10", border: "border-green-400/30" },
 ];
 
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   return (
     <section
@@ -52,7 +53,7 @@ export default function Skills() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute w-[700px] h-[700px] bg-cyan-500/10 blur-[180px] rounded-full"
+        className="absolute w-[600px] h-[600px] bg-cyan-500/10 blur-[150px] rounded-full"
       />
 
       {/* Grid */}
@@ -60,176 +61,145 @@ export default function Skills() {
 
       <div
         ref={containerRef}
-        className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center justify-center text-center"
+        className="relative z-10 w-full max-w-6xl mx-auto"
       >
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16 md:mb-24"
+          className="text-center mb-16 md:mb-20"
         >
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="uppercase tracking-[0.5em] text-cyan-400 text-sm mb-6 flex items-center justify-center gap-3"
+            className="uppercase tracking-[0.4em] text-cyan-400 text-sm mb-6 flex items-center justify-center gap-3"
           >
             <span className="w-8 h-[1px] bg-cyan-400" />
             Skills & Technologies
             <span className="w-8 h-[1px] bg-cyan-400" />
           </motion.p>
 
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black gradient-text">
-            Tech Ecosystem
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black gradient-text mb-4">
+            Tech Stack
           </h2>
+          
+          <p className="text-zinc-500 text-base md:text-lg max-w-xl mx-auto">
+            Technologies I use to bring ideas to life
+          </p>
         </motion.div>
 
-        {/* Orbit System */}
+        {/* Skills Grid */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="relative mx-auto w-[320px] h-[320px] md:w-[560px] md:h-[560px] flex items-center justify-center"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6"
         >
-          {/* Animated Rings */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-            className="absolute w-full h-full rounded-full border border-cyan-500/20"
-            style={{ boxShadow: "0 0 40px rgba(34, 211, 238, 0.1), inset 0 0 40px rgba(34, 211, 238, 0.05)" }}
-          />
-
-          <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-            className="absolute w-[75%] h-[75%] rounded-full border border-white/10"
-          />
-
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="absolute w-[50%] h-[50%] rounded-full border border-white/5"
-          />
-
-          {/* Center Glow Pulse */}
-          <motion.div
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.3, 0.6, 0.3],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute w-[200px] h-[200px] md:w-[220px] md:h-[220px] rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-[60px]"
-          />
-
-          {/* Skills Orbit */}
           {skills.map((skill, index) => {
-            const radius = 130; // mobile
-            const mdRadius = 230; // desktop
+            const Icon = skill.icon;
+            const isHovered = hoveredSkill === skill.name;
             
             return (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + index * 0.08 }}
-                className="absolute top-1/2 left-1/2"
-                style={{
-                  transform: `translate(-50%, -50%) rotate(${skill.angle}deg) translateY(-${radius}px) rotate(-${skill.angle}deg)`,
+                key={skill.name}
+                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                transition={{ 
+                  duration: 0.5, 
+                  delay: 0.1 + index * 0.05,
+                  ease: [0.215, 0.61, 0.355, 1]
                 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                onHoverStart={() => setHoveredSkill(skill.name)}
+                onHoverEnd={() => setHoveredSkill(null)}
+                className="group relative"
               >
-                <style jsx>{`
-                  @media (min-width: 768px) {
-                    div {
-                      transform: translate(-50%, -50%) rotate(${skill.angle}deg) translateY(-${mdRadius}px) rotate(-${skill.angle}deg) !important;
-                    }
-                  }
-                `}</style>
-
-                <motion.div
-                  animate={{
-                    y: [0, -8, 0],
-                  }}
-                  transition={{
-                    duration: 3 + index * 0.2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  whileHover={{
-                    scale: 1.15,
-                    y: -5,
-                  }}
-                  className="group flex flex-col items-center"
-                >
-                  {/* Glow on hover */}
+                <div className={`
+                  relative flex flex-col items-center justify-center
+                  p-6 md:p-8 rounded-2xl
+                  border ${isHovered ? skill.border : 'border-white/10'}
+                  ${skill.bg} backdrop-blur-xl
+                  transition-all duration-500 ease-out
+                  hover:shadow-lg
+                  overflow-hidden
+                `}>
+                  {/* Glow Effect */}
                   <motion.div
                     initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    className="absolute inset-0 blur-2xl rounded-full transition-opacity duration-500"
-                    style={{ backgroundColor: skill.glow }}
+                    animate={{ opacity: isHovered ? 0.3 : 0 }}
+                    className={`absolute inset-0 ${skill.bg} blur-xl`}
                   />
-
-                  {/* Icon Container */}
-                  <div
-                    className="relative w-12 h-12 md:w-16 md:h-16 rounded-full border border-white/10 bg-zinc-900/80 backdrop-blur-xl flex items-center justify-center text-xl md:text-2xl transition-all duration-500 group-hover:border-white/30 group-hover:bg-zinc-800/80"
-                    style={{
-                      boxShadow: `0 0 30px rgba(255, 255, 255, 0.05)`,
-                    }}
-                  >
-                    <span className={`${skill.color} transition-all duration-300 group-hover:scale-110`}>
-                      {skill.icon}
-                    </span>
+                  
+                  {/* Shine Effect */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none overflow-hidden rounded-2xl">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                   </div>
 
-                  {/* Label */}
+                  {/* Icon */}
+                  <motion.div
+                    animate={{ 
+                      scale: isHovered ? 1.1 : 1,
+                      rotate: isHovered ? [0, -5, 5, 0] : 0
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className={`relative z-10 text-3xl md:text-4xl ${skill.color} mb-4 transition-all duration-300`}
+                  >
+                    <Icon />
+                  </motion.div>
+
+                  {/* Name */}
                   <motion.p
-                    initial={{ opacity: 0.6 }}
-                    whileHover={{ opacity: 1 }}
-                    className="mt-2 md:mt-3 text-xs md:text-sm text-zinc-500 group-hover:text-white transition duration-300 whitespace-nowrap font-medium"
+                    animate={{ 
+                      color: isHovered ? '#ffffff' : '#a1a1aa'
+                    }}
+                    className="relative z-10 text-sm md:text-base font-semibold text-center whitespace-nowrap transition-colors duration-300"
                   >
                     {skill.name}
                   </motion.p>
-                </motion.div>
+                </div>
               </motion.div>
             );
           })}
+        </motion.div>
 
-          {/* Center Content */}
-          <motion.div
-            animate={{
-              scale: [1, 1.02, 1],
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-            }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center"
-          >
+        {/* Bottom Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="mt-16 md:mt-20 text-center"
+        >
+          <div className="inline-flex flex-col items-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              animate={{
+                scale: [1, 1.05, 1],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+              }}
+              className="relative"
             >
-              <p className="uppercase tracking-[0.4em] text-zinc-500 text-xs mb-2">
-                Full Stack
-              </p>
-
-              <h3 className="text-2xl md:text-4xl lg:text-5xl font-black text-white leading-none">
-                DEVELOPER
-              </h3>
-
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={isInView ? { scaleX: 1 } : {}}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                className="mt-3 w-20 md:w-24 h-[2px] bg-gradient-to-r from-purple-500 via-cyan-500 to-purple-500 mx-auto rounded-full origin-center"
-              />
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 blur-2xl rounded-full" />
+              
+              <div className="relative glass rounded-2xl px-8 py-6 md:px-10 md:py-8">
+                <p className="uppercase tracking-[0.3em] text-zinc-500 text-xs mb-2">
+                  Full Stack
+                </p>
+                <h3 className="text-2xl md:text-3xl font-black text-white">
+                  DEVELOPER
+                </h3>
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={isInView ? { scaleX: 1 } : {}}
+                  transition={{ duration: 0.8, delay: 0.8 }}
+                  className="mt-3 w-full h-[2px] bg-gradient-to-r from-cyan-400 via-purple-500 to-cyan-400 rounded-full origin-center"
+                />
+              </div>
             </motion.div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

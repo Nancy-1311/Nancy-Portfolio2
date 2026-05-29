@@ -13,8 +13,17 @@ interface Particle {
   type: "dot" | "glow" | "star";
 }
 
+interface AmbientParticle {
+  id: number;
+  left: number;
+  top: number;
+  duration: number;
+  delay: number;
+}
+
 export default function Particles() {
   const [particles, setParticles] = useState<Particle[]>([]);
+  const [ambientParticles, setAmbientParticles] = useState<AmbientParticle[]>([]);
 
   useEffect(() => {
     const types: ("dot" | "glow" | "star")[] = ["dot", "glow", "star"];
@@ -29,7 +38,16 @@ export default function Particles() {
       type: types[Math.floor(Math.random() * types.length)],
     }));
 
+    const generatedAmbientParticles = Array.from({ length: 20 }).map((_, index) => ({
+      id: index,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      duration: Math.random() * 4 + 3,
+      delay: Math.random() * 2,
+    }));
+
     setParticles(generatedParticles);
+    setAmbientParticles(generatedAmbientParticles);
   }, []);
 
   const getParticleStyle = useMemo(() => {
@@ -89,22 +107,22 @@ export default function Particles() {
       ))}
 
       {/* Static ambient particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {ambientParticles.map((particle) => (
         <motion.div
-          key={`ambient-${i}`}
+          key={`ambient-${particle.id}`}
           animate={{
             opacity: [0.1, 0.3, 0.1],
             scale: [1, 1.5, 1],
           }}
           transition={{
-            duration: Math.random() * 4 + 3,
+            duration: particle.duration,
             repeat: Infinity,
-            delay: Math.random() * 2,
+            delay: particle.delay,
           }}
           className="absolute w-1 h-1 rounded-full bg-cyan-400/30"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: `${particle.left}%`,
+            top: `${particle.top}%`,
           }}
         />
       ))}

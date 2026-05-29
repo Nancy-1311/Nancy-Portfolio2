@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "./common/MagneticButton";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -29,6 +29,18 @@ export default function Hero() {
   };
 
   const name = "NANCY";
+  const [particles, setParticles] = useState<{ x: number; y: number; delay: number; duration: number }[]>([]);
+
+  useEffect(() => {
+    setParticles(
+      Array.from({ length: 20 }).map(() => ({
+        x: Math.random() * 1200,
+        y: Math.random() * 800,
+        delay: Math.random() * 5,
+        duration: Math.random() * 10 + 10,
+      }))
+    );
+  }, []);
 
   return (
     <section
@@ -88,21 +100,21 @@ export default function Hero() {
 
       {/* Floating Particles */}
       <div className="absolute inset-0 overflow-hidden">
-        {Array.from({ length: 20 }).map((_, i) => (
+        {particles.map((particle, i) => (
           <motion.div
             key={i}
             initial={{
-              x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1000),
-              y: Math.random() * (typeof window !== "undefined" ? window.innerHeight : 800),
+              x: particle.x,
+              y: particle.y,
             }}
             animate={{
               y: [null, Math.random() * -200 - 100],
               opacity: [0, 1, 0],
             }}
             transition={{
-              duration: Math.random() * 10 + 10,
+              duration: particle.duration,
               repeat: Infinity,
-              delay: Math.random() * 5,
+              delay: particle.delay,
               ease: "linear",
             }}
             className="absolute w-1 h-1 rounded-full bg-cyan-400/50"
